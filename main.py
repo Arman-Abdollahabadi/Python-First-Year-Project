@@ -20,8 +20,8 @@ def main():
         elif choice == '2':
             if len(restaurant.tables) != 0:
                 print('Open tables:')
-                for tables in restaurant.tables:
-                    print(f'{tables}')
+                for table in restaurant.tables:
+                    print(f'{table}')
             else:
                 print('No open table')
 
@@ -30,7 +30,7 @@ def main():
             play = False
         else:
             print('invalid option ! try again')
-            
+
+
 if __name__ == "__main__":
     main()
-    
