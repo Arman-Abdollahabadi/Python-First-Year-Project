@@ -11,6 +11,13 @@ class Restaurant:
     def add_table(self, table):
         self.tables.append(table)
 
+    def find_table(self, number):
+        """Return the open table with this number, or None if not found."""
+        for table in self.tables:
+            if table.table_number == number:
+                return table
+        return None
+
 
 class Table:
     """One restaurant table with its number, guests and orders"""
@@ -19,6 +26,11 @@ class Table:
         self.table_number = table_number
         self.guests = guests
         self.orders = []
+
+    def add_order(self, item):
+        """Add orders(FOOD OR DRINK) to existing table"""
+
+        self.orders.append(item)
 
     def __str__(self):
         return f'Table {self.table_number} with {self.guests} guests'
@@ -67,7 +79,7 @@ class MenuItem:
 
     def __str__(self):
         label = ' (vegetarian)' if self.vegetarian else ''
-        return f'{self.name:.<18} - {self.price:>6.2f}€  {label}'
+        return f'{self.name:.<18}{self.price:>6.2f} €  {label}'
 
 
 class Display:
@@ -89,9 +101,4 @@ class Display:
 
 
 if __name__ == '__main__':
-    menu = Menu()
-    menu.add_food(MenuItem('Pizza', 9.50))
-    menu.add_food(MenuItem('Lettuce Salad', 4.00, True))
-    menu.add_drink(MenuItem('Cola', 2.50))
-    menu.show_food()
-    menu.show_drink()
+    
