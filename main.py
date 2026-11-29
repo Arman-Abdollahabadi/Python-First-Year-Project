@@ -30,6 +30,41 @@ def main():
         elif choice == '4':
             menu.show_drink()
         elif choice == '5':
+            number = int(input('Table number: '))
+            table = restaurant.find_table(number)
+            if table is None:
+                print(f'Table {number} is not open')
+            else:
+                print(f'Taking order for {table}')
+                while True:
+                    print('1. Add food')
+                    print('2. Add drink')
+                    print('3. Back to main menu')
+                    sub_choice = input('Choose 1-3: ')
+
+                    if sub_choice == '1':
+                        menu.show_food()
+                        number = int(input('only Enter number of item: '))
+                        food_item = menu.get_food(number)
+                        if food_item is None:
+                            print('Invalid-number, Try again!')
+                        else:
+                            table.add_order(food_item)
+                            print(f'Added {food_item.name} to {table}')
+                    elif sub_choice == '2':
+                        menu.show_drink()
+                        number = int(input('only Enter number of item: '))
+                        drink_item = menu.get_drink(number)
+                        if drink_item is None:
+                            print('Invalid-number, Try again!')
+                        else:
+                            table.add_order(drink_item)
+                            print(f'Added {drink_item.name} to {table}')
+                    elif sub_choice == '3':
+                        break
+                    else:
+                        print('invalid option ! try again')
+        elif choice == '6':
             print('Exit, have a nice shift')
             play = False
         else:
@@ -39,10 +74,10 @@ def create_menu():
     """Resturant Menu with all food and drinks items"""
     menu = classes.Menu()
     menu.add_food(classes.MenuItem('Pizza', 9.50))
-    menu.add_food(classes.MenuItem('Dönner', 8.00))
+    menu.add_food(classes.MenuItem('Döner', 8.00))
     menu.add_food(classes.MenuItem('Pasta', 8.50))
-    menu.add_food(classes.MenuItem('lettuce salad', 6.00, vegetarian=True))
-    menu.add_food(classes.MenuItem('French fries', 4.50, vegetarian=True))
+    menu.add_food(classes.MenuItem('Lettuce Salad', 6.00, vegetarian=True))
+    menu.add_food(classes.MenuItem('French Fries', 4.50, vegetarian=True))
     menu.add_drink(classes.MenuItem('Cola', 2.50))
     menu.add_drink(classes.MenuItem('Beer', 4.50))
     menu.add_drink(classes.MenuItem('Mojito', 6.50))

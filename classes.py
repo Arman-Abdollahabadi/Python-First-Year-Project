@@ -54,8 +54,10 @@ class Menu:
         """Print all food items, or a message if there are none"""
         if self.food:
             print('--- Food Menu ---')
-            for item in self.food:   
-                print(item)    
+            counter = 1  
+            for item in self.food:
+                print(f'{counter}. {item}')
+                counter += 1
         else:
             print('The food menu is empty.')
 
@@ -63,11 +65,22 @@ class Menu:
         """""Print all drinks items, or a message if there are none"""
         if self.drink:
             print('--- Drink Menu ---')
+            counter = 1
             for item in self.drink:
-                print(item)
+                print(f'{counter}. {item}')
+                counter += 1
         else:
-            print('The Drink menu is empty.')
-
+            print('The drink menu is empty.')
+    def get_food(self, number):
+        """Return the Food item by number index"""
+        if 1 <= number <= len(self.food):
+            return self.food[number - 1]
+        return None
+    def get_drink(self, number):
+        """Return the Drink item by number index"""
+        if 1 <= number <= len(self.drink):
+            return self.drink[number - 1]
+        return None
 
 class MenuItem:
     """Menu Items"""
@@ -79,7 +92,7 @@ class MenuItem:
 
     def __str__(self):
         label = ' (vegetarian)' if self.vegetarian else ''
-        return f'{self.name:.<18}{self.price:>6.2f} €  {label}'
+        return f'{self.name:.<18}{self.price:>6.2f} €{label}'
 
 
 class Display:
@@ -93,12 +106,17 @@ class Display:
         print("2. Show open tables")
         print("3. Show Food menu")
         print("4. Show Drink menu")
-        print("5. Exit")
+        print("5. Take an order")
+        print("6. Exit")
 
     def get_user_choice():
-        choice = input("Please choose 1 - 5\n")
+        choice = input("Please choose 1 - 6\n")
         return choice
 
 
 if __name__ == '__main__':
-    
+    menu = Menu()
+    Restaurant('My Place')
+    menu.add_drink(MenuItem('Cola', 2.50))
+    print(menu.get_drink(1))    # Cola...
+    print(menu.get_drink(2))    # None (only 1 drink)
