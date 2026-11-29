@@ -40,17 +40,17 @@ class Menu:
 
     def show_food(self):
         """Print all food items, or a message if there are none"""
-        if self.food:                      # does the list have items?
-            print('--- Food menu ---')     # header, once
-            for item in self.food:         # one item per round
-                print(item)                # print that item
+        if self.food:
+            print('--- Food Menu ---')
+            for item in self.food:   
+                print(item)    
         else:
             print('The food menu is empty.')
 
     def show_drink(self):
         """""Print all drinks items, or a message if there are none"""
         if self.drink:
-            print('--- Drink menu ---')
+            print('--- Drink Menu ---')
             for item in self.drink:
                 print(item)
         else:
@@ -67,7 +67,7 @@ class MenuItem:
 
     def __str__(self):
         label = ' (vegetarian)' if self.vegetarian else ''
-        return f'{self.name} - {self.price:.2f}€  {label}'
+        return f'{self.name:.<18} - {self.price:>6.2f}€  {label}'
 
 
 class Display:
@@ -75,14 +75,16 @@ class Display:
 
     @staticmethod
     def display_menu():
-        time.sleep(1)
+        time.sleep(5)
         print("\n*** My Place  ***")
         print("1. Open a table")
         print("2. Show open tables")
-        print("3. Exit")
+        print("3. Show Food menu")
+        print("4. Show Drink menu")
+        print("5. Exit")
 
     def get_user_choice():
-        choice = input("Please choose 1, 2 or 3\n")
+        choice = input("Please choose 1 - 5\n")
         return choice
 
 
