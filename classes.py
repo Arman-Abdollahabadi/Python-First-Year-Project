@@ -118,5 +118,5 @@ if __name__ == '__main__':
     menu = Menu()
     Restaurant('My Place')
     menu.add_drink(MenuItem('Cola', 2.50))
-    print(menu.get_drink(1))    # Cola...
-    print(menu.get_drink(2))    # None (only 1 drink)
+    print(menu.get_drink(1))
+    print(menu.get_drink(2))
