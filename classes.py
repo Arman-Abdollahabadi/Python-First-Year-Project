@@ -32,6 +32,35 @@ class Table:
 
         self.orders.append(item)
 
+    def show_orders(self):
+        """Print all items ordered at this table, or a message if none"""
+        if self.orders:                 # does table has any order
+            for item in self.orders:
+                print(f'   -{item}')
+        else:
+            print('No orders yet!')
+
+    def total(self):
+        """Return the total price of all items in this table"""
+        total_price = 0
+        for item in self.orders:
+            total_price += item.price
+        return total_price
+
+    def show_bill(self):
+        """Print this table's bill, all ordered items and the total"""
+        print(f'---Bill for table {self.table_number}---')
+        counts = {}  # Use dictionaries
+        prices = {}
+        for item in self.orders:
+            counts[item.name] = counts.get(item.name, 0) + 1    # Here we count how many times an item repeated
+            prices[item.name] = item.price
+        for name, quantity in counts.items():
+            line_total = quantity * prices[name]   # Calculate the total price of repeated item
+            print(f'{quantity} x {name:.<14}{line_total:>7.2f} €')
+        print('='*28)
+        print(f'Total amount to pay: {self.total():.2f} €')
+
     def __str__(self):
         return f'Table {self.table_number} with {self.guests} guests'
 
@@ -54,7 +83,7 @@ class Menu:
         """Print all food items, or a message if there are none"""
         if self.food:
             print('--- Food Menu ---')
-            counter = 1  
+            counter = 1
             for item in self.food:
                 print(f'{counter}. {item}')
                 counter += 1
@@ -63,6 +92,7 @@ class Menu:
 
     def show_drink(self):
         """""Print all drinks items, or a message if there are none"""
+
         if self.drink:
             print('--- Drink Menu ---')
             counter = 1
@@ -71,16 +101,20 @@ class Menu:
                 counter += 1
         else:
             print('The drink menu is empty.')
+
     def get_food(self, number):
         """Return the Food item by number index"""
+
         if 1 <= number <= len(self.food):
             return self.food[number - 1]
         return None
+
     def get_drink(self, number):
         """Return the Drink item by number index"""
         if 1 <= number <= len(self.drink):
             return self.drink[number - 1]
         return None
+
 
 class MenuItem:
     """Menu Items"""
@@ -117,6 +151,12 @@ class Display:
 if __name__ == '__main__':
     menu = Menu()
     Restaurant('My Place')
-    menu.add_drink(MenuItem('Cola', 2.50))
-    print(menu.get_drink(1))
-    print(menu.get_drink(2))
+    t = Table(2, 2)
+    print(t.total())                      
+    t.add_order(MenuItem('Pizza', 9.50))
+    t.add_order(MenuItem('Pizza', 9.50))
+    t.add_order(MenuItem('Pasta', 8.50))
+    t.add_order(MenuItem('cola', 1.50))
+    print(t.total())                   
+    print(t.total())
+    print(t.bill())                   

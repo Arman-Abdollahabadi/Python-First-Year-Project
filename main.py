@@ -23,6 +23,7 @@ def main():
                 print('Open tables:')
                 for table in restaurant.tables:
                     print(f'{table}')
+                    table.show_orders()
             else:
                 print('No open table')
         elif choice == '3':
