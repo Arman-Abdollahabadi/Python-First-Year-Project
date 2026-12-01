@@ -7,9 +7,22 @@ class Restaurant:
     def __init__(self, name):
         self.name = name
         self.tables = []
+        self.payments = []
 
     def add_table(self, table):
         self.tables.append(table)
+        # if  self.tables == self.tables:
+        #     raise ValueError('Table is already booked')
+    
+    def add_payment(self, payment):
+        self.payments.append(payment)
+
+    def close_table(self, table):
+        self.tables.remove(table)
+
+    def total_sale(self, sell):
+        """Return the sum of all payments received."""
+        # start at 0, loop over self.payments, add each payment.amount, return
 
     def find_table(self, number):
         """Return the open table with this number, or None if not found."""
@@ -115,6 +128,16 @@ class Menu:
             return self.drink[number - 1]
         return None
 
+class Payment:
+    """Payment methodes"""
+
+    def __init__(self, table_number, amount, method):
+        self.table_number = table_number
+        self.amount = amount
+        self.method = method
+
+    def __str__(self):
+        return f'Table {self.table_number}, paid {self.amount:.2f} by {self.method}'
 
 class MenuItem:
     """Menu Items"""
@@ -134,7 +157,7 @@ class Display:
 
     @staticmethod
     def display_menu():
-        time.sleep(5)
+        time.sleep(2)
         print("\n*** My Place  ***")
         print("1. Open a table")
         print("2. Show open tables")
@@ -146,6 +169,7 @@ class Display:
     def get_user_choice():
         choice = input("Please choose 1 - 6\n")
         return choice
+
 
 
 if __name__ == '__main__':

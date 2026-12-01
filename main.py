@@ -1,6 +1,7 @@
 """Restaurant ordering system"""
 
 import classes
+import time
 
 
 def main():
@@ -40,8 +41,9 @@ def main():
                 while True:
                     print('1. Add food')
                     print('2. Add drink')
-                    print('3. Back to main menu')
-                    sub_choice = input('Choose 1-3: ')
+                    print('3. Show the bill')
+                    print('4. Back to main menu')
+                    sub_choice = input('Choose 1-4:\n')
 
                     if sub_choice == '1':
                         menu.show_food()
@@ -62,6 +64,27 @@ def main():
                             table.add_order(drink_item)
                             print(f'Added {drink_item.name} to {table}')
                     elif sub_choice == '3':
+                        table.show_bill()
+                        print('1. Pay by Cash')
+                        print('2. Pay by Card')
+                        print('3. Back')
+                        payment = input('Choose 1-3:\n')
+                        if payment == '1':
+                            method = 'cash'
+                            new_payment = classes.Payment(table.table_number, table.total(), method)
+                            restaurant.add_payment(payment)
+                            restaurant.close_table(table)
+                            print(f'{new_payment}. TABLE CLOSED')
+                            time.sleep(2)
+                            break
+                        elif payment == '2':
+                            pass
+                        elif payment == '3':
+                            pass
+                        else:
+                            print('invalid option ! try again')
+
+                    elif sub_choice == '4':
                         break
                     else:
                         print('invalid option ! try again')
