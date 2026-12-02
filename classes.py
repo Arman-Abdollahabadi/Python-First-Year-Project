@@ -10,9 +10,10 @@ class Restaurant:
         self.payments = []
 
     def add_table(self, table):
+        """Add a table, or raise ValueError if its number is already open."""
+        if self.find_table(table.table_number) is not None:
+            raise ValueError(f'Table {table.table_number} is already open.')
         self.tables.append(table)
-        # if  self.tables == self.tables:
-        #     raise ValueError('Table is already booked')
     
     def add_payment(self, payment):
         self.payments.append(payment)
@@ -20,10 +21,24 @@ class Restaurant:
     def close_table(self, table):
         self.tables.remove(table)
 
-    def total_sale(self, sell):
-        """Return the sum of all payments received."""
-        # start at 0, loop over self.payments, add each payment.amount, return
-
+    def total_sales(self):
+        """Return the sum of all bills has paid"""
+        total_sales = 0
+        for payment in self.payments:
+            total_sales += payment.amount
+        return total_sales
+    
+    def show_payments(self):
+        """Print all the payment and total sale, and messege if there is not any"""
+        if self.payments:
+            print("--- Today's payments ---")
+            for payment in self.payments:
+                print(payment)
+            print('='*28)
+            print(f'Total sales: {self.total_sales():.2f} €')
+        else:
+            print('NO payment yet!')
+    
     def find_table(self, number):
         """Return the open table with this number, or None if not found."""
         for table in self.tables:
@@ -164,7 +179,8 @@ class Display:
         print("3. Show Food menu")
         print("4. Show Drink menu")
         print("5. Take an order")
-        print("6. Exit")
+        print("6. Show today's sales")
+        print("7. Exit")
 
     def get_user_choice():
         choice = input("Please choose 1 - 6\n")
@@ -175,12 +191,3 @@ class Display:
 if __name__ == '__main__':
     menu = Menu()
     Restaurant('My Place')
-    t = Table(2, 2)
-    print(t.total())                      
-    t.add_order(MenuItem('Pizza', 9.50))
-    t.add_order(MenuItem('Pizza', 9.50))
-    t.add_order(MenuItem('Pasta', 8.50))
-    t.add_order(MenuItem('cola', 1.50))
-    print(t.total())                   
-    print(t.total())
-    print(t.bill())                   

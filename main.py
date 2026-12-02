@@ -17,8 +17,12 @@ def main():
             number_table = int(input('Add table number: '))
             guests_number = int(input('How many guests: '))
             new_table = classes.Table(number_table, guests_number)
-            restaurant.add_table(new_table)
-            print(f'{new_table} opened')
+            try:
+                restaurant.add_table(new_table)
+            except ValueError as error:
+                print(error) 
+            else:
+                print(f'{new_table} opened')
         elif choice == '2':
             if len(restaurant.tables) != 0:
                 print('Open tables:')
@@ -71,14 +75,20 @@ def main():
                         payment = input('Choose 1-3:\n')
                         if payment == '1':
                             method = 'cash'
-                            new_payment = classes.Payment(table.table_number, table.total(), method)
-                            restaurant.add_payment(payment)
+                            cash_payment = classes.Payment(table.table_number, table.total(), method)
+                            restaurant.add_payment(cash_payment)
                             restaurant.close_table(table)
-                            print(f'{new_payment}. TABLE CLOSED')
+                            print(f'{cash_payment}. TABLE CLOSED')
                             time.sleep(2)
                             break
                         elif payment == '2':
-                            pass
+                            method = 'Card'
+                            card_payment = classes.Payment(table.table_number, table.total(), method)
+                            restaurant.add_payment(card_payment)
+                            restaurant.close_table(table)
+                            print(f'{card_payment}. TABLE CLOSED')
+                            time.sleep(2)
+                            break
                         elif payment == '3':
                             pass
                         else:
@@ -89,6 +99,9 @@ def main():
                     else:
                         print('invalid option ! try again')
         elif choice == '6':
+            restaurant.show_payments()
+            time.sleep(2)
+        elif choice == '7':
             print('Exit, have a nice shift')
             play = False
         else:
