@@ -1,4 +1,6 @@
 import time
+import csv
+from datetime import datetime
 
 
 class Restaurant:
@@ -17,6 +19,12 @@ class Restaurant:
     
     def add_payment(self, payment):
         self.payments.append(payment)
+
+    def save_payment(self, payment):
+        now = datetime.now().strftime('%d-%m-%Y %H:%M')
+        with open('payment.csv', 'a', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow([now, payment.table_number, payment.amount, payment.method])
 
     def close_table(self, table):
         self.tables.remove(table)
@@ -198,3 +206,6 @@ class Display:
 if __name__ == '__main__':
     menu = Menu()
     Restaurant('My Place')
+    r = Restaurant('My Place')
+    r.save_payment(Payment(2, 21.50, 'cash'))
+    r.save_payment(Payment(5, 34.00, 'card'))
