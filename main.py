@@ -14,8 +14,8 @@ def main():
         classes.Display.display_menu()
         choice = classes.Display.get_user_choice()
         if choice == '1':
-            number_table = int(input('Add table number: '))
-            guests_number = int(input('How many guests: '))
+            number_table = classes.Display.get_number('Number of table: ')
+            guests_number = classes.Display.get_number('How many guests: ')
             new_table = classes.Table(number_table, guests_number)
             try:
                 restaurant.add_table(new_table)

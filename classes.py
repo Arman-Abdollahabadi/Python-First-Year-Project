@@ -185,7 +185,14 @@ class Display:
     def get_user_choice():
         choice = input("Please choose 1 - 6\n")
         return choice
-
+    
+    def get_number(prompt):
+        """Ask until the user enters a whole number, then return it"""
+        while True:
+            try:
+                return int(input(prompt))
+            except ValueError:
+                print('Please enter a number.')
 
 
 if __name__ == '__main__':
