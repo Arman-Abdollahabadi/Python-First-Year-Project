@@ -77,6 +77,7 @@ def main():
                             method = 'cash'
                             cash_payment = classes.Payment(table.table_number, table.total(), method)
                             restaurant.add_payment(cash_payment)
+                            restaurant.save_payment(cash_payment)
                             restaurant.close_table(table)
                             print(f'{cash_payment}. TABLE CLOSED')
                             time.sleep(2)
@@ -85,6 +86,7 @@ def main():
                             method = 'Card'
                             card_payment = classes.Payment(table.table_number, table.total(), method)
                             restaurant.add_payment(card_payment)
+                            restaurant.save_payment(card_payment)
                             restaurant.close_table(table)
                             print(f'{card_payment}. TABLE CLOSED')
                             time.sleep(2)

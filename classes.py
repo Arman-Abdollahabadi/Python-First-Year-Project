@@ -206,6 +206,4 @@ class Display:
 if __name__ == '__main__':
     menu = Menu()
     Restaurant('My Place')
-    r = Restaurant('My Place')
-    r.save_payment(Payment(2, 21.50, 'cash'))
-    r.save_payment(Payment(5, 34.00, 'card'))
+
