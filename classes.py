@@ -1,10 +1,11 @@
+"""Classes for the restaurant ordering system"""
 import time
 import csv
 from datetime import datetime
 
 
 class Restaurant:
-    """Hold the info of tables"""
+    """Hold the info of tables and payments"""
 
     def __init__(self, name):
         self.name = name
@@ -16,28 +17,34 @@ class Restaurant:
         if self.find_table(table.table_number) is not None:
             raise ValueError(f'Table {table.table_number} is already open.')
         self.tables.append(table)
-    
+
     def add_payment(self, payment):
+        """Store list of payments"""
         self.payments.append(payment)
 
     def save_payment(self, payment):
+        """Append each payment with date and time to payment file"""
         now = datetime.now().strftime('%d-%m-%Y %H:%M')
         with open('payment.csv', 'a', newline='') as file:
             writer = csv.writer(file)
-            writer.writerow([now, payment.table_number, payment.amount, payment.method])
+            writer.writerow([now, payment.table_number,
+                             payment.amount, payment.method])
 
     def close_table(self, table):
+        """Remove paid table from open tables"""
         self.tables.remove(table)
 
     def total_sales(self):
-        """Return the sum of all bills has paid"""
+        """Return the sum of payments"""
         total_sales = 0
         for payment in self.payments:
             total_sales += payment.amount
         return total_sales
-    
+
     def show_payments(self):
-        """Print all the payment and total sale, and messege if there is not any"""
+        """Print all the payment and total sale,
+            and messege if there is not any"""
+
         if self.payments:
             print("--- Today's payments ---")
             for payment in self.payments:
@@ -46,7 +53,7 @@ class Restaurant:
             print(f'Total sales: {self.total_sales():.2f} €')
         else:
             print('NO payment yet!')
-    
+
     def find_table(self, number):
         """Return the open table with this number, or None if not found."""
         for table in self.tables:
@@ -70,7 +77,7 @@ class Table:
 
     def show_orders(self):
         """Print all items ordered at this table, or a message if none"""
-        if self.orders:                 # does table has any order
+        if self.orders:  # does table has any order
             for item in self.orders:
                 print(f'   -{item}')
         else:
@@ -85,14 +92,16 @@ class Table:
 
     def show_bill(self):
         """Print this table's bill, all ordered items and the total"""
-        print(f'---Bill for table {self.table_number}---')
-        counts = {}  # Use dictionaries
+        print(f'---Bill for Table {self.table_number}---')
+        counts = {}
         prices = {}
         for item in self.orders:
-            counts[item.name] = counts.get(item.name, 0) + 1    # Here we count how many times an item repeated
+            # Here we count how many times each item was orderd
+            counts[item.name] = counts.get(item.name, 0) + 1
             prices[item.name] = item.price
         for name, quantity in counts.items():
-            line_total = quantity * prices[name]   # Calculate the total price of repeated item
+            # total price of repeated item
+            line_total = quantity * prices[name]
             print(f'{quantity} x {name:.<14}{line_total:>7.2f} €')
         print('='*28)
         print(f'Total amount to pay: {self.total():.2f} €')
@@ -110,9 +119,11 @@ class Menu:
         self.drink = []
 
     def add_food(self, item):
+        """Add a food to the food menu"""
         self.food.append(item)
 
     def add_drink(self, item):
+        """Add a drink to drink menu"""
         self.drink.append(item)
 
     def show_food(self):
@@ -127,7 +138,7 @@ class Menu:
             print('The food menu is empty.')
 
     def show_drink(self):
-        """""Print all drinks items, or a message if there are none"""
+        """Print all drinks items, or a message if there are none"""
 
         if self.drink:
             print('--- Drink Menu ---')
@@ -139,20 +150,21 @@ class Menu:
             print('The drink menu is empty.')
 
     def get_food(self, number):
-        """Return the Food item by number index"""
+        """Return the Food item by number index, and None if invalid"""
 
         if 1 <= number <= len(self.food):
             return self.food[number - 1]
         return None
 
     def get_drink(self, number):
-        """Return the Drink item by number index"""
+        """Return the Drink item by number index and None if invalid"""
         if 1 <= number <= len(self.drink):
             return self.drink[number - 1]
         return None
 
+
 class Payment:
-    """Payment methodes"""
+    """Payment of a table with amount and method"""
 
     def __init__(self, table_number, amount, method):
         self.table_number = table_number
@@ -160,10 +172,12 @@ class Payment:
         self.method = method
 
     def __str__(self):
-        return f'Table {self.table_number}, paid {self.amount:.2f} by {self.method}'
+        return (f'Table {self.table_number}, paid {self.amount:.2f} € '
+                f'by {self.method}')
+
 
 class MenuItem:
-    """Menu Items"""
+    """Item on the menu with name, price, and vegetarian flag"""
 
     def __init__(self, name, price, vegetarian=False):
         self.name = name
@@ -176,10 +190,11 @@ class MenuItem:
 
 
 class Display:
-    """All function regarding to display text for user"""
+    """Everything the user sees and types: menus and input"""
 
     @staticmethod
     def display_menu():
+        """Display main menu"""
         time.sleep(2)
         print("\n*** My Place  ***")
         print("1. Open a table")
@@ -190,10 +205,28 @@ class Display:
         print("6. Show today's sales")
         print("7. Exit")
 
+    @staticmethod
+    def display_table_menu():
+        """options for the selected table"""
+        print('1. Add food')
+        print('2. Add drink')
+        print('3. Show the bill')
+        print('4. Back to main menu')
+
+    @staticmethod
+    def display_pay_menu():
+        """payment options"""
+        print('1. Pay by cash')
+        print('2. Pay by card')
+        print('3. Back')
+
+    @staticmethod
     def get_user_choice():
-        choice = input("Please choose 1 - 6\n")
+        """Ask the user for a main-menu to choose one option"""
+        choice = input("Please choose 1 - 7\n")
         return choice
-    
+
+    @staticmethod
     def get_number(prompt):
         """Ask until the user enters a whole number, then return it"""
         while True:
@@ -201,9 +234,3 @@ class Display:
                 return int(input(prompt))
             except ValueError:
                 print('Please enter a number.')
-
-
-if __name__ == '__main__':
-    menu = Menu()
-    Restaurant('My Place')
-

@@ -1,9 +1,9 @@
-"""Restaurant ordering system"""
+"""Restaurant ordering system: main menu and user interaction."""
+import time
 
 import classes
-import time
-import csv
-from datetime import datetime
+
+
 def main():
     """Restaurant ordering system: main menu"""
 
@@ -20,7 +20,7 @@ def main():
             try:
                 restaurant.add_table(new_table)
             except ValueError as error:
-                print(error) 
+                print(error)
             else:
                 print(f'{new_table} opened')
         elif choice == '2':
@@ -32,65 +32,74 @@ def main():
             else:
                 print('No open table')
         elif choice == '3':
-             menu.show_food()
+            menu.show_food()
         elif choice == '4':
             menu.show_drink()
         elif choice == '5':
-            number = int(input('Table number: '))
+            number = classes.Display.get_number('Table number: ')
             table = restaurant.find_table(number)
             if table is None:
                 print(f'Table {number} is not open')
             else:
                 print(f'Taking order for {table}')
                 while True:
-                    print('1. Add food')
-                    print('2. Add drink')
-                    print('3. Show the bill')
-                    print('4. Back to main menu')
+                    classes.Display.display_table_menu()
                     sub_choice = input('Choose 1-4:\n')
 
                     if sub_choice == '1':
                         menu.show_food()
-                        number = int(input('only Enter number of item: '))
+                        number = classes.Display.get_number('Item number: ')
                         food_item = menu.get_food(number)
                         if food_item is None:
-                            print('Invalid-number, Try again!')
+                            print('Invalid option, Try again!')
                         else:
                             table.add_order(food_item)
                             print(f'Added {food_item.name} to {table}')
                     elif sub_choice == '2':
                         menu.show_drink()
-                        number = int(input('only Enter number of item: '))
+                        number = classes.Display.get_number('Item number: ')
                         drink_item = menu.get_drink(number)
                         if drink_item is None:
-                            print('Invalid-number, Try again!')
+                            print('Invalid option, Try again!')
                         else:
                             table.add_order(drink_item)
                             print(f'Added {drink_item.name} to {table}')
                     elif sub_choice == '3':
                         table.show_bill()
-                        print('1. Pay by Cash')
-                        print('2. Pay by Card')
-                        print('3. Back')
+                        classes.Display.display_pay_menu()
                         payment = input('Choose 1-3:\n')
                         if payment == '1':
-                            method = 'cash'
-                            cash_payment = classes.Payment(table.table_number, table.total(), method)
-                            restaurant.add_payment(cash_payment)
-                            restaurant.save_payment(cash_payment)
-                            restaurant.close_table(table)
-                            print(f'{cash_payment}. TABLE CLOSED')
-                            time.sleep(2)
-                            break
+                            method = 'Cash'
+                            cash_payment = classes.Payment(
+                                table.table_number, table.total(), method)
+                            try:
+                                restaurant.save_payment(cash_payment)
+                            except PermissionError:
+                                print('can not save to payment.csv. '
+                                      'Close the Excel file and try again.')
+                                break
+                            else:
+                                restaurant.add_payment(cash_payment)
+                                restaurant.close_table(table)
+                                print(f'{cash_payment}. TABLE CLOSED')
+                                time.sleep(2)
+                                break
                         elif payment == '2':
                             method = 'Card'
-                            card_payment = classes.Payment(table.table_number, table.total(), method)
-                            restaurant.add_payment(card_payment)
-                            restaurant.save_payment(card_payment)
-                            restaurant.close_table(table)
-                            print(f'{card_payment}. TABLE CLOSED')
-                            time.sleep(2)
-                            break
+                            card_payment = classes.Payment(
+                                table.table_number, table.total(), method)
+                            try:
+                                restaurant.save_payment(card_payment)
+                            except PermissionError:
+                                print('can not save to payment.csv. '
+                                      'Close the Excel file and try again.')
+                                break
+                            else:
+                                restaurant.add_payment(card_payment)
+                                restaurant.close_table(table)
+                                print(f'{card_payment}. TABLE CLOSED')
+                                time.sleep(2)
+                                break
                         elif payment == '3':
                             pass
                         else:
@@ -109,8 +118,10 @@ def main():
         else:
             print('invalid option ! try again')
 
+
 def create_menu():
-    """Resturant Menu with all food and drinks items"""
+    """Restaurant Menu with all food and drinks items"""
+
     menu = classes.Menu()
     menu.add_food(classes.MenuItem('Pizza', 9.50))
     menu.add_food(classes.MenuItem('Döner', 8.00))
