@@ -86,15 +86,14 @@ date and time,table number,amount,method
 | An item number that is not on the menu | A message is shown; nothing is added |
 | `payment.csv` is locked, e.g. open in Excel | `PermissionError` is caught; the payment is **not** recorded and the table stays open, so it can be paid again after closing the file |
 
-## Limitations
+## Limitations and future work
 
-- Data is kept in memory while the program runs; only payments are saved
-  to a file. Open tables are lost when the program closes.
-
-## future work
-- Allergy information.
-- Show total cash, card and tips.
-- Customer reviews.
+- Open tables and their orders are kept in memory only; if the program
+  closes, they are lost. Only payments are saved to a file.
+- Orders cannot be changed after they are taken: items cannot be removed,
+  and an order cannot be moved to another table.
+- The program runs in the terminal; a graphical user interface (GUI)
+  would be more user-friendly.
 
 ## Author
 
